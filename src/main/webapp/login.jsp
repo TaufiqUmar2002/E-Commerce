@@ -25,7 +25,7 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
           <div class="card-header custom-bg text-white text-center">
             <h3>Login Here</h3>
           </div>
-          <div class="card-body">
+          <div class="card-body shadow p-3 mb-5 bg-white rounded">
           <%@ include file="/common/message.jsp"%>
             <form action ="loginServlet" method="post">
               <div class="form-group">

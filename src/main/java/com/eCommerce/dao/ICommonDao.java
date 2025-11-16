@@ -1,6 +1,7 @@
 package com.eCommerce.dao;
 
 import com.eCommerce.entity.Category;
+import com.eCommerce.entity.Product;
 import com.eCommerce.entity.User;
 
 import java.util.List;
@@ -13,4 +14,7 @@ public interface ICommonDao {
     void  saveCategory(Category category);
 
     List<Category> getAllCategory();
+    Category getCategoryById(Integer id);
+
+    void saveProduct(Product product);
 }

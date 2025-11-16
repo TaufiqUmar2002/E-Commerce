@@ -26,7 +26,10 @@
   <body>
     <%@ include file="/common/navbar.jsp"%>
     <div class="container admin">
-
+  <%
+       ICommonDao commonDao = new CommonDao();
+      List<Category> categories = commonDao.getAllCategory();
+     %>
     <div class="container-fluid mt-3">
       <%@ include file="common/message.jsp"%>
     </div>
@@ -58,7 +61,7 @@
                   style="width: 100px; height: 100px; object-fit: cover"
                 />
               </div>
-              <h1>767</h1>
+              <h1><%=categories.size()%></h1>
               <h1 class="text-uppercase text-muted">Categories</h1>
             </div>
           </div>
@@ -173,14 +176,11 @@
         </button>
       </div>
       <div class="modal-body">
-      <form action="addProductServlet" method="post">
+      <form action="addProductServlet" method="post" enctype='multipart/form-data' >
       <div class="form-group">
           <input type ="text" id="productName" name="productName" class="form-control" placeholder="Enter Product Name" required/>
       </div>
-     <%
-       ICommonDao commonDao = new CommonDao();
-      List<Category> categories = commonDao.getAllCategory();
-     %>
+
       <div class="form-group">
        <select name="catId" id="" class="form-control">
        <%
@@ -190,8 +190,6 @@
          <%
          }
        %>
-       <option value="laptop">Laptop</option>
-       <option value="car">car</option>
        </select>
       </div>
        <div class="form-group">
@@ -207,7 +205,7 @@
             <input type ="number" id="productQuantity" name="productQuantity" class="form-control" placeholder="Enter Product Quantity" required/>
         </div>
         <div class="form-group input-icon">
-                <input type="file" class="form-control" id="inputGroupFile01" aria-describedby="inputGroupFileAddon01" accept="image/*">
+                <input type="file" class="form-control" id="productImg" name="productImg" aria-describedby="inputGroupFileAddon01" accept="image/*">
         </div>
        <div class="container text-center">
            <button class="btn btn-outline-success">Add Category</button>

@@ -52,6 +52,11 @@
     <url-pattern>/addProductServlet</url-pattern>
   </servlet-mapping>
 
+  <context-param>
+    <param-name>param1</param-name>
+    <param-value>C:\Users\aarav\OneDrive\Desktop\Backend\Hibernate\E-Commerce\src\main\webapp\product_img</param-value>
+  </context-param>
+
 
   <error-page>
     <error-code>404</error-code>

@@ -1,6 +1,7 @@
 package com.eCommerce.dao;
 
 import com.eCommerce.entity.Category;
+import com.eCommerce.entity.Product;
 import com.eCommerce.entity.User;
 import com.eCommerce.helper.FactoryProvider;
 import org.hibernate.Session;
@@ -48,6 +49,21 @@ public class CommonDao implements ICommonDao{
         Session session = FactoryProvider.getFactory().openSession();
         SelectionQuery<Category> query = session.createSelectionQuery("from Category",Category.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Category getCategoryById(Integer id) {
+        Session session = FactoryProvider.getFactory().openSession();
+        return session.find(Category.class,id);
+    }
+
+    @Override
+    public void saveProduct(Product product) {
+        Session session = FactoryProvider.getFactory().openSession();
+        Transaction txn = session.beginTransaction();
+        session.persist(product);
+        txn.commit();
+        session.close();
     }
 
 }

@@ -1,6 +1,5 @@
 package com.eCommerce.entity;
 
-import com.eCommerce.Servlet.Pro;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -54,6 +53,14 @@ public class Category {
 
     public void setCategoryDescription(String categoryDescription) {
         this.categoryDescription = categoryDescription;
+    }
+
+    public List<Product> getProductList() {
+        return productList;
+    }
+
+    public void setProductList(List<Product> productList) {
+        this.productList = productList;
     }
 
     @Override

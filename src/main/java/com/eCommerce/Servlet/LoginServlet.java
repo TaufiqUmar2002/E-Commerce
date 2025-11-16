@@ -28,8 +28,6 @@ public class LoginServlet extends HttpServlet {
         }
         else{
             session.setAttribute("current_user",user);
-            commonDao.getAllCategory().forEach(System.out::println);
-            session.setAttribute("categories",commonDao.getAllCategory());
             if(user.getUserType().equals("admin")){
                 resp.sendRedirect("admin.jsp");
             }

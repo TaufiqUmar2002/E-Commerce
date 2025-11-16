@@ -23,7 +23,18 @@ public class Product {
 
     private int pQuantity;
 
-    @ManyToOne(cascade=CascadeType.ALL)
+    public Product(String pName, String pDesc, String pPhoto, int pPrice, int pDiscount, int pQuantity, Category category) {
+        this.pName = pName;
+        this.pDesc = pDesc;
+        this.pPhoto = pPhoto;
+        this.pPrice = pPrice;
+        this.pDiscount = pDiscount;
+        this.pQuantity = pQuantity;
+        this.category = category;
+    }
+    public Product(){}
+
+    @ManyToOne
     @JoinColumn(name = "category_id")
     private Category category;
 
@@ -81,5 +92,13 @@ public class Product {
 
     public void setpQuantity(int pQuantity) {
         this.pQuantity = pQuantity;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
