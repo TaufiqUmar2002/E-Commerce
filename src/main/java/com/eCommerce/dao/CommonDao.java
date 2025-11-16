@@ -1,10 +1,13 @@
 package com.eCommerce.dao;
 
+import com.eCommerce.entity.Category;
 import com.eCommerce.entity.User;
 import com.eCommerce.helper.FactoryProvider;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.SelectionQuery;
+
+import java.util.List;
 
 public class CommonDao implements ICommonDao{
     @Override
@@ -29,6 +32,22 @@ public class CommonDao implements ICommonDao{
             e.getStackTrace();
         }
         return null;
+    }
+
+    @Override
+    public void saveCategory(Category category) {
+       Session session = FactoryProvider.getFactory().openSession();
+       Transaction txn =session.beginTransaction();
+       session.persist(category);
+       txn.commit();
+       session.close();
+    }
+
+    @Override
+    public List<Category> getAllCategory() {
+        Session session = FactoryProvider.getFactory().openSession();
+        SelectionQuery<Category> query = session.createSelectionQuery("from Category",Category.class);
+        return query.getResultList();
     }
 
 }

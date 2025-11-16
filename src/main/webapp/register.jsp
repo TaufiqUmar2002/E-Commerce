@@ -22,9 +22,7 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
 
           <div class="card-body px-5 shadow p-3 mb-5 bg-white rounded">
 
-          <img  src="<c:url value ='/user_img/profile.png'/>"   alt="Not found"
-                                                                                    class="img-fluid d-block mx-auto my-3 rounded-circle"
-                                                                                    style="width:60px; height:60px; object-fit:cover;"/>
+          <img  src="<c:url value ='/user_img/profile.png'/>"   alt="Not found" class="img-fluid d-block mx-auto my-3 rounded-circle" style="width:60px; height:60px; object-fit:cover;"/>
             <h3 class="text-center my-3">Signup here !!</h3>
             <form action ="registerServlet" method="post">
               <div class="form-group">
