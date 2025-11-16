@@ -1,3 +1,9 @@
+<%@ page import ="com.eCommerce.entity.User"%>
+
+<%
+User user1 = (User)session.getAttribute("current_user");
+%>
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-light custom-bg">
 <div class="container">
   <a class="navbar-brand" href="index.jsp">MyCart</a>
@@ -27,12 +33,29 @@
       </li>
     </ul>
    <ul class="navbar-nav my-2 my-lg-0">
-      <li class="nav-item active">
-             <a class="nav-link" href="login.jsp">Login</a>
-      </li>
-       <li class="nav-item active">
-             <a class="nav-link" href="register.jsp">Register</a>
-       </li>
+     <%
+       if(user1 ==null){
+       %>
+        <li class="nav-item active">
+                    <a class="nav-link" href="login.jsp">Login</a>
+             </li>
+              <li class="nav-item active">
+                    <a class="nav-link" href="register.jsp">Register</a>
+              </li>
+              <% }
+              else {
+              %>
+              <li class="nav-item active">
+                                  <a class="nav-link" href="login.jsp"><%= user1.getUserName() %></a>
+                           </li>
+                            <li class="nav-item active">
+                                  <a class="nav-link" href="logoutServlet">Logout</a>
+                            </li>
+              <%
+              }
+
+     %>
+
    </ul>
   </div>
 </div>

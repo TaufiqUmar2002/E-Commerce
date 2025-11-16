@@ -29,6 +29,21 @@ public class User {
 
     @Column(name = "user_address",length = 1500)
     private String userAddress;
+    @Column(name = "user_type")
+    private String userType;
+
+    public User(String userName, String userEmail, String password, String userPhone, String userPicLocation, String userAddress,String userType) {
+        this.userName = userName;
+        this.userEmail = userEmail;
+        this.password = password;
+        this.userPhone = userPhone;
+        this.userPicLocation = userPicLocation;
+        this.userAddress = userAddress;
+        this.userType = userType;
+    }
+    public User(){
+
+    }
 
     public Integer getUserId() {
         return userId;
@@ -84,5 +99,13 @@ public class User {
 
     public void setUserAddress(String userAddress) {
         this.userAddress = userAddress;
+    }
+
+    public String getUserType() {
+        return userType;
+    }
+
+    public void setUserType(String userType) {
+        this.userType = userType;
     }
 }

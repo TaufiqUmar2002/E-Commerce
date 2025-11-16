@@ -18,18 +18,22 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
     <div class="row mt-5">
       <div class="col-md-4 offset-md-4">
         <div class="card">
+                          <%@ include file="/common/message.jsp"%>
+
           <div class="card-body px-5 shadow p-3 mb-5 bg-white rounded">
+
           <img  src="<c:url value ='/user_img/profile.png'/>"   alt="Not found"
                                                                                     class="img-fluid d-block mx-auto my-3 rounded-circle"
-                                                                                    style="width:120px; height:120px; object-fit:cover;"/>
+                                                                                    style="width:60px; height:60px; object-fit:cover;"/>
             <h3 class="text-center my-3">Signup here !!</h3>
-            <form>
+            <form action ="registerServlet" method="post">
               <div class="form-group">
                 <label for="name">User Name</label>
                 <input
                   type="text"
                   class="form-control"
                   id="name"
+                  name ="name"
                   aria-describedby="emailHelp"
                   placeholder="Enter your name"
                 />
@@ -40,6 +44,7 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
                   type="email"
                   class="form-control"
                   id="email"
+                  name="email"
                   aria-describedby="emailHelp"
                   placeholder="Enter your name"
                 />
@@ -50,6 +55,7 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
                   type="password"
                   class="form-control"
                   id="password"
+                  name="password"
                   aria-describedby="emailHelp"
                   placeholder="Enter your Password"
                 />
@@ -60,15 +66,18 @@ prefix="c" %> <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
                   type="number"
                   class="form-control"
                   id="phoneNumber"
+                  name="phoneNumber"
                   aria-describedby="emailHelp"
                   placeholder="Enter your Mobile No."
                 />
               </div>
               <div class="form-group">
-                <label for="phoneNumber">User Address</label>
+                <label for="address">User Address</label>
                 <textarea
                   style="height: 200px"
                   class="form-control"
+                  id="address"
+                  name="address"
                   placeholder="Enter your Address"
                 ></textarea>
               </div>

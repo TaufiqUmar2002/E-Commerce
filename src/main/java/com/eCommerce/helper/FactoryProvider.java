@@ -7,15 +7,21 @@ public class FactoryProvider {
     public static  SessionFactory factory; ;
 
    public static SessionFactory getFactory() {
-        if (FactoryProvider.factory == null) {
-            FactoryProvider.factory = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory();
+
+        if (factory == null) {
+            try{
+                factory = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory();
+            }
+            catch (Exception e){
+                e.getStackTrace();
+            }
         }
-        return FactoryProvider.factory;
+        return factory;
     }
 
     public static void closeFactory() {
-        if (FactoryProvider.factory != null) {
-            FactoryProvider.factory.close();
+        if (factory != null) {
+            factory.close();
         }
     }
 
