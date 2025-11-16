@@ -1,0 +1,49 @@
+package com.eCommerce.entity;
+
+import com.eCommerce.Servlet.Pro;
+import jakarta.persistence.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "category_eCommerce")
+public class Category {
+    @Id
+    @SequenceGenerator(name = "category_seq1",sequenceName = "category_seq1")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "category_seq1")
+    @Column(name = "id")
+    private Integer categoryId;
+
+    @Column(name = "category_name")
+    private String categoryName;
+
+    @Column(name = "category_description")
+    private String  categoryDescription;
+
+    @OneToMany(mappedBy = "category",cascade = CascadeType.ALL)
+    private List<Product> productList;
+
+    public Integer getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+    public String getCategoryDescription() {
+        return categoryDescription;
+    }
+
+    public void setCategoryDescription(String categoryDescription) {
+        this.categoryDescription = categoryDescription;
+    }
+}

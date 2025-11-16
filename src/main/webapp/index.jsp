@@ -1,14 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page isELIgnored="false" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About | ECommerce</title>
+<link rel="icon" type="image/png" href="<c:url value ='/user_img/worldwide.png'/>"/>
+<%@ include file="common/common_css_js.jsp"%>
+<link rel="stylesheet" href="<c:url value='/css/common.css'/>"/>
+</head>
 <body>
-<h2>Hello World!</h2>
+<%@ include file="/common/navbar.jsp"%>
 
-<%
- response.getWriter().println(FactoryProvider.getFactory());
-%>
+<h1>Hello World</h1>
 </body>
 </html>

@@ -30,5 +30,8 @@
 <!--        </property>-->
 
         <!-- Entity Mapping -->
+        <mapping class="com.eCommerce.entity.Category"/>
+        <mapping class="com.eCommerce.entity.Product"/>
+        <mapping class="com.eCommerce.entity.User"/>
     </session-factory>
 </hibernate-configuration>
