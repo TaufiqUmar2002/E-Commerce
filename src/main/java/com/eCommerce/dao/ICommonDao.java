@@ -9,12 +9,10 @@ import java.util.List;
 public interface ICommonDao {
 
     void saveUser(User user);
-
     User getUserByEmail(String email,String  password);
     void  saveCategory(Category category);
-
     List<Category> getAllCategory();
     Category getCategoryById(Integer id);
-
     void saveProduct(Product product);
+    List<Product> getAllProducts();
 }

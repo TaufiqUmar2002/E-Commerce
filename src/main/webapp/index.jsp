@@ -2,19 +2,83 @@
 <%@ page isELIgnored="false" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page import ="com.eCommerce.helper.FactoryProvider"%>
+<%@ page import ="com.eCommerce.helper.FileHelper"%>
+<%@ page import ="com.eCommerce.entity.User"%>
+<%@ page import="java.util.List"%>
+<%@ page import="com.eCommerce.entity.Product"%>
+<%@ page import="com.eCommerce.entity.Category"%>
+<%@ page import="com.eCommerce.dao.ICommonDao"%>
+<%@ page import="com.eCommerce.dao.CommonDao"%>
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>About | ECommerce</title>
-<link rel="icon" type="image/png" href="<c:url value ='/user_img/worldwide.png'/>"/>
-<%@ include file="common/common_css_js.jsp"%>
-<link rel="stylesheet" href="<c:url value='/css/common.css'/>"/>
-</head>
-<body>
-<%@ include file="/common/navbar.jsp"%>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | ECommerce</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="<c:url value ='/user_img/worldwide.png'/>"
+    />
+    <%@ include file="common/common_css_js.jsp"%>
+    <link rel="stylesheet" href="<c:url value='/css/common.css'/>" />
+  </head>
+  <body>
+    <%@ include file="/common/navbar.jsp"%>
+ <%
+             ICommonDao commonDao = new CommonDao();
+             List<Product> productList  = commonDao.getAllProducts();
+             List<Category> categoryList  = commonDao.getAllCategory();
+       %>
+    <div class="row">
+      <div class="col-md-3 mx-5 mt-4">
+      <div class="list-group">
+      <a href="#" class="list-group-item list-group-item-action active custom-bg text-white" aria-current="true">
+          All categories
+      </a>
 
-<h1>Hello World</h1>
-</body>
+
+ <%
+        for(Category category : categoryList){
+        %>
+                  <a href="#" class="list-group-item list-group-item-action"><%=category.getCategoryName() %></a>
+        <%
+        }
+      %>
+       </div>
+      </div>
+      <div class="col-md-8">
+      <div class="row mt-4">
+      <div class="col-md-12">
+       <div class="card-columns">
+        <%
+                for(Product product : productList){
+
+                %>
+                 <div class="card">
+                                  <img src="..." class="card-img-top" alt="...">
+
+                 <div class="card-body">
+                  <h5 class="card-title"><%=product.getpName()%></h5>
+                  <%
+                    String desc = FileHelper.shortDescription(product.getpDesc());
+                  %>
+                  <p class="card-text"><%=desc%></p>
+                 </div>
+                 <div class="card-footer">
+                 <button class="btn custom-bg text-white">Add to cart</button>
+                 <button class="btn btn-outline-secondary ">&#8377;<%=product.getpPrice()%></button>
+
+                 </div>
+                 </div>
+                <%
+                }
+
+        %>
+       </div>
+      </div>
+      </div>
+      </div>
+    </div>
+  </body>
 </html>

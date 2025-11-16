@@ -5,6 +5,20 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 
 public class FileHelper {
+
+    public static  String shortDescription(String description){
+        String[] array = description.split(" ");
+        if(array.length>10){
+            String result ="";
+            for(int i =0;i<10;i++){
+                result = result+" "+ array[i];
+            }
+            return result+"...";
+        }
+        else{
+            return description+"....";
+        }
+    }
     public static boolean deleteFile(String path){
         boolean f = false;
         try {
