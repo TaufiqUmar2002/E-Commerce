@@ -26,14 +26,23 @@
   <body>
     <%@ include file="/common/navbar.jsp"%>
  <%
+             String cat = request.getParameter("category");
              ICommonDao commonDao = new CommonDao();
-             List<Product> productList  = commonDao.getAllProducts();
+             List<Product> productList = null;
+             if(cat.trim().equals("All")){
+               productList= commonDao.getAllProducts();
+             }
+             else {
+             }
+               productList= commonDao.getAllProducts();
+
              List<Category> categoryList  = commonDao.getAllCategory();
        %>
+
     <div class="row">
       <div class="col-md-3 mx-5 mt-4">
       <div class="list-group">
-      <a href="#" class="list-group-item list-group-item-action active custom-bg text-white" aria-current="true">
+      <a href="index.jsp?category=All" class="list-group-item list-group-item-action active custom-bg text-white" aria-current="true">
           All categories
       </a>
 
@@ -41,7 +50,7 @@
  <%
         for(Category category : categoryList){
         %>
-                  <a href="#" class="list-group-item list-group-item-action"><%=category.getCategoryName() %></a>
+                  <a href="index.jsp?category=<%=category.getCategoryId()%>" class="list-group-item list-group-item-action"><%=category.getCategoryName() %></a>
         <%
         }
       %>
@@ -56,8 +65,7 @@
 
                 %>
                  <div class="card">
-                                  <img src="..." class="card-img-top" alt="...">
-
+                  <img src="${pageContext.request.contextPath}/product_img/<%=product.getpPhoto()%>" class="card-img-top" alt="Not Found">
                  <div class="card-body">
                   <h5 class="card-title"><%=product.getpName()%></h5>
                   <%

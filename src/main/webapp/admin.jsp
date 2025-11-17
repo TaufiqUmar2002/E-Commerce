@@ -5,6 +5,7 @@
 <%@ page import ="com.eCommerce.entity.User"%>
 <%@ page import="java.util.List"%>
 <%@ page import="com.eCommerce.entity.Category"%>
+<%@ page import="com.eCommerce.entity.Product"%>
 <%@ page import="com.eCommerce.dao.ICommonDao"%>
 <%@ page import="com.eCommerce.dao.CommonDao"%>
 
@@ -29,6 +30,8 @@
   <%
        ICommonDao commonDao = new CommonDao();
       List<Category> categories = commonDao.getAllCategory();
+       List<Product> productList = commonDao.getAllProducts();
+       List<User> userList = commonDao.getAllUsers();
      %>
     <div class="container-fluid mt-3">
       <%@ include file="common/message.jsp"%>
@@ -45,7 +48,7 @@
                   style="width: 100px; height: 100px; object-fit: cover"
                 />
               </div>
-              <h1>222</h1>
+              <h1><%=userList.size()%></h1>
               <h1 class="text-uppercase text-muted">Users</h1>
             </div>
           </div>
@@ -77,7 +80,7 @@
                   style="width: 100px; height: 100px; object-fit: cover"
                 />
               </div>
-              <h1>3223</h1>
+              <h1><%=productList.size()%></h1>
               <h1 class="text-uppercase text-muted">Products</h1>
             </div>
           </div>

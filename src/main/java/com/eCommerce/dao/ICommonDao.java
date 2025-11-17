@@ -15,4 +15,6 @@ public interface ICommonDao {
     Category getCategoryById(Integer id);
     void saveProduct(Product product);
     List<Product> getAllProducts();
+    List<User> getAllUsers();
+    List<Product> getAllProductByCategory(Integer categoryId);
 }

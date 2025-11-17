@@ -73,4 +73,19 @@ public class CommonDao implements ICommonDao{
         return query.getResultList();
     }
 
+    @Override
+    public List<User> getAllUsers() {
+        Session session = FactoryProvider.getFactory().openSession();
+        SelectionQuery<User> query = session.createSelectionQuery("from User",User.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Product> getAllProductByCategory(Integer categoryId) {
+        Session session = FactoryProvider.getFactory().openSession();
+        SelectionQuery<Product> query = session.createSelectionQuery("from Product p where p.category.categoryId=:categoryID",Product.class);
+        query.setParameter("categoryID",categoryId);
+        return query.getResultList();
+    }
+
 }
