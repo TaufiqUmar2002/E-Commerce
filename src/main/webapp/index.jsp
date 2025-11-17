@@ -25,19 +25,20 @@
   </head>
   <body>
     <%@ include file="/common/navbar.jsp"%>
- <%
-             String cat = request.getParameter("category");
-             ICommonDao commonDao = new CommonDao();
-             List<Product> productList = null;
-             if(cat.trim().equals("All")){
-               productList= commonDao.getAllProducts();
-             }
-             else {
-             }
-               productList= commonDao.getAllProducts();
+<%
+    String cat = request.getParameter("category");
+    ICommonDao commonDao = new CommonDao();
+    List<Product> productList = null;
 
-             List<Category> categoryList  = commonDao.getAllCategory();
-       %>
+    if (cat == null || cat.trim().equals("") || cat.trim().equals("All")) {
+        productList = commonDao.getAllProducts();
+    } else {
+        int catId = Integer.parseInt(cat.trim());
+        productList = commonDao.getAllProductByCategory(catId);
+    }
+
+    List<Category> categoryList = commonDao.getAllCategory();
+%>
 
     <div class="row">
       <div class="col-md-3 mx-5 mt-4">
@@ -81,6 +82,7 @@
                  </div>
                 <%
                 }
+              
 
         %>
        </div>
