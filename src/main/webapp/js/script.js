@@ -31,8 +31,16 @@ function addToCart(pid, pName, pPrice) {
             localStorage.setItem("cart", JSON.stringify(pCart));
         }
     }
+
 }
 
 function updateCart(){
  let cartString = localStorage.getItem("cart");
+ let cart = JSON.parse(cartString);
+ if(cart==null || cart.length==0){
+  console.log('cart is empty');
+  $(".cart-items").html("(0)");
+  $(".cart-body").html("<h3>Cart does not have any record</h3>");
+  $(".checkout-btn").addClass('disabled');
+ }
 }
