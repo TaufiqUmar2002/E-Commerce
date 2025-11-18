@@ -12,8 +12,9 @@ public class FactoryProvider {
             try{
                 factory = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory();
             }
-            catch (Exception e){
-                e.getStackTrace();
+            catch (Exception e) {
+                System.out.println("Error creating factory: " + e.getMessage());
+                e.printStackTrace();
             }
         }
         return factory;

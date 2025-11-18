@@ -101,4 +101,9 @@ public class Product {
     public void setCategory(Category category) {
         this.category = category;
     }
+
+    public Integer getPriceAfterApplyingDiscount(){
+        int discount = (int)((this.getpDiscount()*this.getpPrice())/100.0);
+        return  this.getpPrice()-discount;
+    }
 }

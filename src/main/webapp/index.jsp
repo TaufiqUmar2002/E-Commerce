@@ -22,6 +22,7 @@
     />
     <%@ include file="common/common_css_js.jsp"%>
     <link rel="stylesheet" href="<c:url value='/css/common.css'/>" />
+    <script src="<c:url value='/js/script.js'/>" /></script>
   </head>
   <body>
     <%@ include file="/common/navbar.jsp"%>
@@ -65,6 +66,8 @@
                 for(Product product : productList){
 
                 %>
+                <!--Product Card-->
+
                  <div class="card">
                   <img src="${pageContext.request.contextPath}/product_img/<%=product.getpPhoto()%>" class="card-img-top" alt="Not Found">
                  <div class="card-body">
@@ -75,8 +78,8 @@
                   <p class="card-text"><%=desc%></p>
                  </div>
                  <div class="card-footer">
-                 <button class="btn custom-bg text-white">Add to cart</button>
-                 <button class="btn btn-outline-secondary ">&#8377;<%=product.getpPrice()%></button>
+                 <button class="btn custom-bg text-white" onclick="addToCart(<%=product.getpId()%>,'<%=product.getpName()%>',<%=product.getpPrice()%>)">Add to cart</button>
+                 <button class="btn btn-outline-secondary ">&#8377;<%=product.getPriceAfterApplyingDiscount()%><span class="text-secondary discount">  /<%=product.getpDiscount()%> off</span></button>
 
                  </div>
                  </div>

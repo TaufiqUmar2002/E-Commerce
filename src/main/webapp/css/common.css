@@ -10,3 +10,13 @@
     background:#e2e2e2;
     cursor:pointer;
 }
+
+.list-group-item.active{
+  background:#673ab7 !important
+  border-color:#673ab7 !important
+}
+
+.discount{
+ font-size:10px;
+ font-style:italic;
+}
