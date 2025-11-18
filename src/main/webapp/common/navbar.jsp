@@ -33,6 +33,11 @@ User user1 = (User)session.getAttribute("current_user");
       </li>
     </ul>
    <ul class="navbar-nav my-2 my-lg-0">
+   <li class="nav-item active">
+                           <a class="nav-link" style='font-size:22px;'  data-toggle='modal' data-target="#cart">
+                           <i class="fa-solid fa-cart-arrow-down"><span class="ml-2 card-items" style="font-size:15px;">(0)</span></i></a>
+                    </li>
+
      <%
        if(user1 ==null){
        %>
@@ -60,3 +65,23 @@ User user1 = (User)session.getAttribute("current_user");
   </div>
 </div>
 </nav>
+<!-- Modal -->
+<div class="modal fade" id="cart" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title" id="exampleModalLabel">Your Cart</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      <div class="cart-body"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary custom-bg checkout-btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>

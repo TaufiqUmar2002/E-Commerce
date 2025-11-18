@@ -22,7 +22,7 @@
     />
     <%@ include file="common/common_css_js.jsp"%>
     <link rel="stylesheet" href="<c:url value='/css/common.css'/>" />
-    <script src="<c:url value='/js/script.js'/>" /></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
   <body>
     <%@ include file="/common/navbar.jsp"%>

@@ -32,3 +32,7 @@ function addToCart(pid, pName, pPrice) {
         }
     }
 }
+
+function updateCart(){
+ let cartString = localStorage.getItem("cart");
+}
